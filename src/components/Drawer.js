@@ -17,6 +17,7 @@ export default function Drawer({
   name = 'Shreyas HS',
   avatarUrl = 'https://via.placeholder.com/160',
   socials = {},
+  onNavigate,
 }) {
   useEffect(() => {
     if (!isOpen) return;
@@ -136,7 +137,7 @@ export default function Drawer({
   const footerLink = { color: link, textDecoration: 'none' };
 
   const NavItem = ({ id, icon, label }) => (
-    <a href="#" style={{ ...navItemBase, ...(active === id ? activeStyle : null) }}>
+    <a href={`#${id}`} onClick={(e) => { e.preventDefault(); onNavigate?.(id); }} style={{ ...navItemBase, ...(active === id ? activeStyle : null) }}>
       <span style={iconWrap}>{icon}</span>
       <span>{label}</span>
     </a>

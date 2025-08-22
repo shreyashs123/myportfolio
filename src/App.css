@@ -48,6 +48,11 @@ body {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+/* About section helpers */
+.content {
+  margin-left: 320px;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
